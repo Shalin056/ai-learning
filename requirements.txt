@@ -1,0 +1,7 @@
+# requirements.txt: the Python packages this project needs.
+# Install them all with:   pip install -r requirements.txt
+# New packages are added here as each phase needs them.
+
+# --- Phase 0-1: talking to a local LLM ---
+ollama            # Python library for talking to the Ollama app
+python-dotenv     # reads settings from the .env file

@@ -1,0 +1,37 @@
+# .gitignore: a list of files and folders Git should IGNORE.
+# Anything matching a line below is never uploaded to GitHub.
+
+# --- Secrets (NEVER upload these) ---
+.env
+
+# --- Python virtual environment (big; anyone can rebuild it from requirements.txt) ---
+.venv/
+venv/
+
+# --- Python's automatic cache files ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- My private study material and documents (stay on my PC only) ---
+study-material/
+data/corpus/
+data/private/
+
+# --- Big model files (too large for GitHub) ---
+models/
+*.gguf
+*.safetensors
+*.bin
+
+# --- Vector databases and experiment logs (rebuilt automatically) ---
+chroma_db/
+mlruns/
+
+# --- Editor / OS junk ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.github/modernize/
