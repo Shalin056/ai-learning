@@ -14,8 +14,8 @@ Everything here is **free**: open-source tools, a small LLM running on my own la
 
 | Phase | Topic | What the chatbot learns to do | Status |
 |---|---|---|---|
-| 0 | [Setup](lessons/00_setup/README.md) | Nothing yet: we get the computer ready | 🟡 In progress |
-| 1 | [LLM basics](lessons/01_llm_basics/README.md) | Chat with me, remember the conversation | ⚪ Not started |
+| 0 | [Setup](lessons/00_setup/README.md) | Nothing yet: we get the computer ready | ✅ Done |
+| 1 | [LLM basics](lessons/01_llm_basics/README.md) | Chat with me, remember the conversation | 🟡 Next |
 | 2 | [RAG](lessons/02_rag/README.md) | Answer questions from *my own* documents | ⚪ Not started |
 | 3 | [AI agents](lessons/03_agents/README.md) | Use tools (search, calculator, files) by itself | ⚪ Not started |
 | 4 | [MCP](lessons/04_mcp/README.md) | Share its tools through a standard "plug" | ⚪ Not started |
@@ -23,7 +23,7 @@ Everything here is **free**: open-source tools, a small LLM running on my own la
 | 6 | [LLM evaluation](lessons/06_evaluation/README.md) | Get tested and scored automatically | ⚪ Not started |
 | 7 | [MLOps](lessons/07_mlops/README.md) | Be tracked, tested and deployed like a real product | ⚪ Not started |
 
-Legend: ✅ done · 🟡 in progress · ⚪ not started
+Legend: ✅ done · 🟡 in progress / next · ⚪ not started
 
 ---
 
@@ -93,7 +93,7 @@ Git commands for step 5: [docs/GIT_CHEATSHEET.md](docs/GIT_CHEATSHEET.md).
 | Laptop | Intel i7-11390H, 16 GB RAM, Windows 11 | Plenty for coding and small models |
 | GPU | Intel Iris Xe (no NVIDIA) | Small LLMs run on the CPU (a bit slow but fine). Fine-tuning runs on free Colab/Kaggle GPUs |
 | Python | 3.12 | ✅ |
-| Local LLM | Ollama + `llama3.2:3b` | A 3-billion-parameter model, about 2 GB |
+| Local LLM | Ollama 0.40 + `llama3.2:3b` | A 3-billion-parameter model, about 2 GB. ✅ Working |
 
 ---
 
@@ -103,7 +103,7 @@ A running log of what I did and learned. Newest at the bottom.
 
 | Date | Lesson | What I did | What I learned |
 |---|---|---|---|
-| | | | |
+| 2026-12-14 | [0. Setup](lessons/00_setup/README.md) | Created a venv, installed packages and Ollama, downloaded `llama3.2:3b`, put the project on GitHub, and wrote `check_setup.py`, which got a real "Hello!" from the local LLM | The PATH is only read when a terminal opens; `(.venv)` in the prompt isn't proof the venv is active; a file in use can't be deleted; model names need the exact `name:tag` |
 
 ---
 

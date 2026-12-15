@@ -7,7 +7,7 @@
 - the project is saved on **GitHub**
 - my first script, `check_setup.py`, confirms everything works
 
-**Status:** 🟡 In progress
+**Status:** ✅ Done (2026-12-14)
 
 ---
 
@@ -239,10 +239,136 @@ Refresh `https://github.com/Shalin056/ai-learning`. Your README is now on the in
 
 ## Step 8: Your first code, `check_setup.py`
 
-*(The code and its line-by-line explanation are added here after you've typed and run it.)*
+**File:** [`check_setup.py`](check_setup.py)
+**Purpose:** a "health check" that tests the four things this course needs, in order. If something is broken, the step where it stops tells you exactly what to fix.
+
+### The code
+
+```python
+import sys
+import platform
+
+print("=== 1. Python ===")
+print("Version: ", platform.python_version())
+
+print("\n=== 2. Virtual environment ===")
+in_venv = sys.prefix != sys.base_prefix
+print("Inside the .venv?", in_venv)
+
+print("\n=== 3. Packages ===")
+import ollama
+import dotenv
+print("ollama and python-dotenv are installed")
+
+print("\n=== 4. Local LLM ===")
+reply = ollama.chat(
+    model = "llama3.2:3b",
+    messages = [{"role": "user", "content": "Say hello to me in one short sentence."}],
+)
+
+print("The model says: ", reply.message.content)
+```
+
+### Line by line
+
+**Lines 1–2: bring in tools**
+```python
+import sys
+import platform
+```
+`import` means "load this library so I can use it". Both of these come **built into Python**, so there's nothing to install.
+- `sys` = information about the Python program that's running right now.
+- `platform` = information about the computer and the Python version.
+
+**Lines 4–5: Check 1, Python version**
+```python
+print("=== 1. Python ===")
+print("Version: ", platform.python_version())
+```
+- `print(...)` shows text in the terminal.
+- `platform.python_version()` asks "which Python version is this?" and gives back text like `"3.12.9"`.
+- The `.` in `platform.python_version` means "the `python_version` tool that lives inside `platform`".
+- The `()` at the end means "run it now". A name with `()` after it is a **function call**.
+- When `print` gets several things separated by commas, it prints them side by side with a space between. That's why the output has two spaces in `Version:  3.12.9`: one inside the text `"Version: "` and one added by `print`.
+
+**Lines 7–9: Check 2, are we inside the virtual environment?**
+```python
+print("\n=== 2. Virtual environment ===")
+in_venv = sys.prefix != sys.base_prefix
+print("Inside the .venv?", in_venv)
+```
+- `\n` inside text means "new line". It adds the blank line between sections.
+- `sys.prefix` = the folder of the Python **running right now**.
+- `sys.base_prefix` = the folder of the **main Python installed on the PC** (`C:\Python312`).
+- `!=` means "is not equal to". If the two folders are **different**, we're running the venv's private copy, so we're inside the venv.
+- The answer, `True` or `False`, is stored in a **variable** called `in_venv`. A variable is a labelled box that holds a value.
+
+**Lines 11–14: Check 3, packages**
+```python
+print("\n=== 3. Packages ===")
+import ollama
+import dotenv
+print("ollama and python-dotenv are installed")
+```
+- These two libraries are **not** built into Python. They came from `pip install -r requirements.txt`. (The package is called `python-dotenv`, but you import it as `dotenv`.)
+- If either one is missing, Python stops right here with `ModuleNotFoundError`. That way, you know the problem is the packages.
+- Normally all `import`s go at the top of a file. Here they're placed in Check 3 on purpose, so a missing package shows up as "Check 3 failed".
+
+**Lines 16–20: Check 4, talk to the LLM**
+```python
+reply = ollama.chat(
+    model = "llama3.2:3b",
+    messages = [{"role": "user", "content": "Say hello to me in one short sentence."}],
+)
+```
+- `ollama.chat(...)` sends a chat to the Ollama app running on this PC. Behind the scenes, Python sends a web request to `http://localhost:11434`, the "address" where Ollama listens. `localhost` means "this computer", so nothing goes to the internet.
+- `model = "llama3.2:3b"`: which model should answer.
+- `messages = [ ... ]`: the conversation so far. It's a **list** (the square brackets `[ ]`) because a chat can have many messages. Right now there's just one.
+- Each message is a **dictionary** (the curly brackets `{ }`), a set of *label: value* pairs:
+  - `"role": "user"` → this message comes from me (the model's own replies have the role `"assistant"`).
+  - `"content": "..."` → the actual words.
+- The model's answer is stored in the variable `reply`.
+
+**Line 22: show the answer**
+```python
+print("The model says: ", reply.message.content)
+```
+`reply` holds a lot of information (which model answered, how long it took and so on). `reply.message.content` digs in to get just the text of the answer.
+
+### My output
+
+```
+=== 1. Python ===
+Version:  3.12.9
+
+=== 2. Virtual environment ===
+Inside the .venv? True
+
+=== 3. Packages ===
+ollama and python-dotenv are installed
+
+=== 4. Local LLM ===
+The model says:  Hello!
+```
+✅ All four checks pass. A real LLM answered from my own laptop.
+
+**Why only "Hello!"?** I asked for "one short sentence", and small models often take that very literally. In Phase 1 we'll learn **system prompts** and **temperature**, which shape how the model answers.
+
+### Errors I hit on the way (and what they taught me)
+
+| What I saw | Cause | Fix | Lesson |
+|---|---|---|---|
+| `Inside the .venv? False`, then `ModuleNotFoundError: No module named 'ollama'` | The terminal's PATH had been reset, so `python` meant the main Python, not the venv's, even though the prompt said `(.venv)` | Restarted VS Code | The health check caught it at Check 2, which is exactly what it's for. `(.venv)` in the prompt isn't proof; `sys.prefix` is |
+| (spotted before running) `message =` instead of `messages =` | Typo | Added the `s` | Function arguments must be spelled exactly. Python would have said `unexpected keyword argument 'message'` |
 
 ---
 
 ## What I learned in this phase
 
-*(Filled in when the phase is complete.)*
+- **A virtual environment** keeps each project's packages separate. Always check that it's switched on.
+- **The PATH** is the list of folders Windows searches for commands. A terminal only reads it when it opens, so after installing something, restart the terminal (or VS Code).
+- **A file that's in use can't be deleted.** Close the program using it first.
+- **Ollama** runs an LLM on my own laptop, for free, with no internet needed. Python talks to it through `localhost`.
+- **Model names are exact:** `llama3.2:3b`, with a colon between the name and the size.
+- **Git basics:** `init` → `add` → `commit` → `push` saves my work to GitHub.
+- **Reading errors:** the last line of a traceback says *what* went wrong, and the line number says *where*.

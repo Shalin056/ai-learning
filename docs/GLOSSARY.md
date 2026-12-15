@@ -21,6 +21,24 @@ Every new word from the course, explained simply. New words are added as lessons
 | **Push** | Upload your commits to GitHub. |
 | **.gitignore** | A list of files Git should never upload (secrets, big files). |
 | **.env file** | A file holding secret settings like API keys. Never uploaded. |
+| **PATH** | The list of folders Windows searches when you type a command like `ollama`. A terminal reads it only when it opens. |
+| **localhost** | "This computer". Ollama listens at `http://localhost:11434`, so talking to it never leaves your PC. |
+
+## Python words (Phase 0)
+
+| Word | Simple meaning |
+|---|---|
+| **import** | Load a library so your code can use it. |
+| **Variable** | A labelled box that holds a value, e.g. `in_venv = True`. |
+| **Function call** | Running a named tool by putting `()` after its name, e.g. `platform.python_version()`. |
+| **Argument** | A value you hand to a function inside the `()`, e.g. `model="llama3.2:3b"`. Names must be spelled exactly. |
+| **String** | Text inside quotes, e.g. `"Hello"`. `\n` inside a string means "new line". |
+| **Boolean** | A value that is either `True` or `False`. |
+| **List** | An ordered collection in square brackets: `[a, b, c]`. |
+| **Dictionary** | *label: value* pairs in curly brackets: `{"role": "user"}`. |
+| **`!=`** | "Is not equal to". (`==` means "is equal to".) |
+| **Traceback** | Python's error report. The last line says *what* went wrong; the line number says *where*. |
+| **ModuleNotFoundError** | Python couldn't find a library you tried to `import`: it isn't installed, or you're outside the venv. |
 
 ## AI words (Phase 0–1)
 
