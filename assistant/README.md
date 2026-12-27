@@ -4,6 +4,8 @@ This folder holds the **actual product**: the personal chatbot that grows throug
 
 `lessons/` is for practice scripts that each teach one idea. Once an idea works there, it's moved ("promoted") into this folder as a clean, reusable piece of the app.
 
+How the files fit together: [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
+
 | Piece | Added in | Status |
 |---|---|---|
 | Chat with a local LLM + memory | Phase 1 | ⚪ |

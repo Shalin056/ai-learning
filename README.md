@@ -15,7 +15,7 @@ Everything here is **free**: open-source tools, a small LLM running on my own la
 | Phase | Topic | What the chatbot learns to do | Status |
 |---|---|---|---|
 | 0 | [Setup](lessons/00_setup/README.md) | Nothing yet: we get the computer ready | ✅ Done |
-| 1 | [LLM basics](lessons/01_llm_basics/README.md) | Chat with me, remember the conversation | 🟡 In progress (1.1 done) |
+| 1 | [LLM basics](lessons/01_llm_basics/README.md) | Chat with me, remember the conversation | 🟡 In progress (1.1 and 1.2 done) |
 | 2 | [RAG](lessons/02_rag/README.md) | Answer questions from *my own* documents | ⚪ Not started |
 | 3 | [AI agents](lessons/03_agents/README.md) | Use tools (search, calculator, files) by itself | ⚪ Not started |
 | 4 | [MCP](lessons/04_mcp/README.md) | Share its tools through a standard "plug" | ⚪ Not started |
@@ -50,11 +50,13 @@ AI LEARNING/
 ├── notebooks/           ← Jupyter/Colab notebooks (fine-tuning needs a free GPU)
 ├── tests/               ← automatic tests (used heavily in Phases 6 and 7)
 ├── data/                ← documents the chatbot reads (private files stay local)
-├── docs/                ← glossary and Git cheat sheet
+├── docs/                ← architecture, glossary and Git cheat sheet
 └── study-material/      ← my PDF notes (kept on my PC only, not uploaded)
 ```
 
 **Why two places for code?** `lessons/` is the practice area: small scripts that each teach one idea. `assistant/` is the real product. When a lesson idea works, it gets "promoted" into `assistant/`.
+
+**How the parts fit together:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
@@ -106,10 +108,12 @@ A running log of what I did and learned. Newest at the bottom.
 | 2026-12-14 | [0. Setup](lessons/00_setup/README.md) | Created a venv, installed packages and Ollama, downloaded `llama3.2:3b`, put the project on GitHub, and wrote `check_setup.py`, which got a real "Hello!" from the local LLM | The PATH is only read when a terminal opens; `(.venv)` in the prompt isn't proof the venv is active; a file in use can't be deleted; model names need the exact `name:tag` |
 | 2026-12-26 | [1.1 Tokenizers](lessons/01_llm_basics/README.md#lesson-11-tokenizers) | Trained a BPE tokenizer on my 7 study notes and compared vocabulary sizes of 500, 2000 and 5000 | LLMs read token IDs, not letters; frequent words become one token and rare ones get split; pin library versions so updates don't break code |
 | 2026-12-27 | [1.1b Comparing tokenizers](lessons/01_llm_basics/README.md#lesson-11b-comparing-real-tokenizers) | Gave the same sentence to the GPT-2 and BERT tokenizers | Each model family has its own tokenizer, so the same word gets a different ID; `pizza` is 1 token when the training text is big enough |
+| 2026-12-27 | [1.2 My first chatbot](lessons/01_llm_basics/README.md#lesson-12-my-first-chatbot-it-forgets-everything) | Built a chat loop with a local LLM, and planned the project's [architecture](docs/ARCHITECTURE.md) | The model has no memory: it only sees the messages I send each time. Silent bugs give no error, only strange answers |
 
 ---
 
 ## Useful links
 
+- [Architecture](docs/ARCHITECTURE.md): the parts of the chatbot, and the steps I follow to build each one
 - [Glossary](docs/GLOSSARY.md): every new word explained simply
 - [Git cheat sheet](docs/GIT_CHEATSHEET.md): the commands used to save work to GitHub

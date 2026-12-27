@@ -9,6 +9,7 @@
 - **System prompts**, **temperature** and other settings that change the answers
 - **Chat memory**: why the model forgets, and how to make it remember
 - **Streaming**: showing the answer word by word, like ChatGPT
+- **How an LLM works inside**, by building a tiny one from scratch
 
 ## What the chatbot can do at the end
 A chat app with a simple web page (Gradio) that remembers the conversation and has its own personality.
@@ -22,6 +23,11 @@ Ollama · `ollama` Python library · Hugging Face `tokenizers` · Gradio
 |---|---|---|---|
 | 1.1 | [Tokenizers: how an LLM reads text](#lesson-11-tokenizers) | [`01_tokenizers.py`](01_tokenizers.py) | ✅ Done (2026-12-26) |
 | 1.1b | [Comparing real tokenizers](#lesson-11b-comparing-real-tokenizers) | [`02_compare_tokenizers.py`](02_compare_tokenizers.py) | ✅ Done (2026-12-27) |
+| 1.2 | [My first chatbot (it forgets everything)](#lesson-12-my-first-chatbot-it-forgets-everything) | [`03_chat_no_memory.py`](03_chat_no_memory.py) | ✅ Done (2026-12-27) |
+| 1.3 | Memory, and the first real files in `assistant/` | | 🟡 Next |
+| 1.4 | System prompts, temperature and streaming | | ⚪ |
+| 1.5 | A web page for the chatbot, plus tests | | ⚪ |
+| 1.6 | Build a tiny GPT from scratch, trained on my own notes | | ⚪ |
 
 ---
 
@@ -309,3 +315,109 @@ IDs:  [101, 1045, 2293, 10733, 1998, 19204, 3989, 999, 102]
 
 - Different model families usually have their own tokenizer, so the same sentence can have a different number of tokens in each.
 - `from_pretrained` means "download something already trained". I'll use it a lot in later phases.
+
+---
+
+# Lesson 1.2: My first chatbot (it forgets everything)
+
+**File:** [`03_chat_no_memory.py`](03_chat_no_memory.py)
+**Goal:** I type a message, the model answers, and this repeats until I type `quit`.
+
+## Design
+
+Two parts, each with one job (see [the architecture](../../docs/ARCHITECTURE.md)):
+
+| Part | Its one job |
+|---|---|
+| `ask_model()` | The chef: send one message to the model and return its answer |
+| `main()` | The waiter: read what I type, show the answer, repeat |
+
+## The code
+
+```python
+import ollama
+
+MODEL = "llama3.2:3b"
+
+def ask_model(user_text):
+    reply = ollama.chat(
+        model = MODEL,
+        messages = [{"role": "user", "content": user_text}]
+    )
+    return reply.message.content
+
+def main():
+    print("Chatbot is ready! type 'quit' to stop")
+    while True:
+        user_text = input("\nYou: ").strip()
+        if user_text.lower() == 'quit':
+            print("Bye!")
+            break
+        if user_text == "":
+            continue
+        print("\nBot: ", ask_model(user_text))
+
+if __name__ == "__main__":
+    main()
+```
+
+## Line by line
+
+**`MODEL = "llama3.2:3b"`**: the model's name is kept in one place at the top. To try another model, I change only this line. Names in CAPITALS mean "a setting that doesn't change while the program runs".
+
+**`def ask_model(user_text):`**
+- `def` makes my own **function**: a named set of steps I can use again.
+- `user_text` is the input it needs.
+- `messages = [{"role": "user", "content": user_text}]` is what gets sent to the model: a list holding **one** message, the one I just typed.
+- `return` hands the answer back to whoever called the function.
+
+**`def main():`**
+- `while True:` repeats forever, until something stops it.
+- `input("\nYou: ")` waits for me to type and press Enter.
+- `.strip()` removes spaces from both ends. `.lower()` makes the text lowercase, so `QUIT` and `quit` both work.
+- `break` leaves the loop, which ends the chat.
+- `continue` jumps back to the start of the loop, so an empty line is ignored.
+
+**`if __name__ == "__main__":`** means "only start the chat when I run this file directly". If another file borrows `ask_model` from here, the chat won't start by itself.
+
+## My output
+
+```
+Chatbot is ready! type 'quit' to stop
+
+You: Hello, I am Shalin Bhavsar
+
+Bot:  Hello Shalin Bhavsar! It's nice to meet you. Is there anything I can help you with or would you like to chat?
+
+You: What is my name ?
+
+Bot:  I don't have any information about your name. I'm a conversational AI, and our conversation just started. I don't retain any information about individual users. I'm here to help answer your questions and provide information, though!
+```
+
+## Why did it forget my name?
+
+It said my name, and one message later it didn't know it. **The model has no memory at all.** Each time, it sees only what's in the `messages` list, and my code puts just one message in there:
+
+```
+Message 1 sends:  ["Hello, I am Shalin Bhavsar"]      → it sees my name
+Message 2 sends:  ["What is my name ?"]               → my name isn't there!
+```
+
+Imagine talking to someone who forgets everything after each sentence. The only way to have a conversation is to **hand them a written copy of the whole chat every time**. That's what ChatGPT and every other chatbot does behind the scenes, and it's what Lesson 1.3 adds.
+
+## The bug I hit: a silent one
+
+My first version had a wrong word in it: `"context"` instead of `"content"`.
+
+| I typed | What the model received | What it said |
+|---|---|---|
+| `"context": user_text` | An empty message | "It looks like you forgot to ask a question" |
+| `"content": user_text` | My real message | A sensible answer |
+
+There was **no error**, because the `ollama` library quietly ignores labels it doesn't know. The clue was that the answers made no sense.
+
+## What I learned
+
+- An LLM has **no memory**. It only knows what I send it *this time*.
+- A **silent bug** gives no error, just wrong results. Always ask "does this answer make sense?", not only "did it crash?"
+- Functions let me give each part of the program one job.

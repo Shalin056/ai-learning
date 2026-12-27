@@ -44,6 +44,9 @@ Every new word from the course, explained simply. New words are added as lessons
 | **Loop (`for`)** | Repeats some lines once for each item in a list. |
 | **List comprehension** | A one-line loop that builds a list: `[f.read_text() for f in files]`. |
 | **f-string** | Text with values filled in: `f"Hello {name}"`. |
+| **Function (`def`)** | My own named set of steps, which I can use again and again. `return` hands back the result. |
+| **`while True`** | A loop that repeats forever, until `break` stops it. `continue` skips to the next round. |
+| **Silent bug** | A mistake that gives no error, only wrong results. |
 | **ModuleNotFoundError** | Python couldn't find a library you tried to `import`: it isn't installed, or you're outside the venv. |
 
 ## AI words (Phase 0–1)
@@ -66,3 +69,5 @@ Every new word from the course, explained simply. New words are added as lessons
 | **Hugging Face Hub** | A website where people share models, tokenizers and datasets, like GitHub for AI. |
 | **Pretrained** | Already trained by someone else. `from_pretrained(...)` downloads it ready to use. |
 | **Special tokens** | Extra marker tokens that aren't words, such as `[CLS]` (start) and `[SEP]` (end) in BERT. |
+| **Role** | Who a chat message is from: `user` (me) or `assistant` (the model). |
+| **Stateless** | Has no memory between requests. LLMs are stateless: they only know what you send this time. |
