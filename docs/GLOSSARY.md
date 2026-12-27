@@ -38,6 +38,12 @@ Every new word from the course, explained simply. New words are added as lessons
 | **Dictionary** | *label: value* pairs in curly brackets: `{"role": "user"}`. |
 | **`!=`** | "Is not equal to". (`==` means "is equal to".) |
 | **Traceback** | Python's error report. The last line says *what* went wrong; the line number says *where*. |
+| **ImportError** | Python found the library, but not the part you asked for. Often a version problem. |
+| **Pinning a version** | Saying which versions of a package are allowed, e.g. `tokenizers<1`, so an update can't break your code. |
+| **Relative path** | A file location that starts from the folder your terminal is in, e.g. `data/corpus`. |
+| **Loop (`for`)** | Repeats some lines once for each item in a list. |
+| **List comprehension** | A one-line loop that builds a list: `[f.read_text() for f in files]`. |
+| **f-string** | Text with values filled in: `f"Hello {name}"`. |
 | **ModuleNotFoundError** | Python couldn't find a library you tried to `import`: it isn't installed, or you're outside the venv. |
 
 ## AI words (Phase 0–1)
@@ -50,3 +56,10 @@ Every new word from the course, explained simply. New words are added as lessons
 | **Ollama** | A free app that downloads LLMs and runs them on your own computer. |
 | **Inference** | Using a trained model to get an answer (as opposed to training it). |
 | **Prompt** | The text you send to the model. |
+| **Token** | A piece of text (a word, part of a word, or a symbol) that the model handles as one unit. |
+| **Token ID** | The number that stands for a token. This is what the model actually sees. |
+| **Tokenizer** | The translator that turns text into token IDs and back. |
+| **Vocabulary** | The full list of tokens a tokenizer knows. |
+| **BPE (Byte-Pair Encoding)** | A way to build a vocabulary: keep gluing together the most frequent pair of pieces. |
+| **Encode / decode** | Encode = text to IDs. Decode = IDs back to text. |
+| **Corpus** | A collection of text used for training or searching. Mine is my study notes. |

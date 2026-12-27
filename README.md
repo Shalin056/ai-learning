@@ -15,7 +15,7 @@ Everything here is **free**: open-source tools, a small LLM running on my own la
 | Phase | Topic | What the chatbot learns to do | Status |
 |---|---|---|---|
 | 0 | [Setup](lessons/00_setup/README.md) | Nothing yet: we get the computer ready | ✅ Done |
-| 1 | [LLM basics](lessons/01_llm_basics/README.md) | Chat with me, remember the conversation | 🟡 Next |
+| 1 | [LLM basics](lessons/01_llm_basics/README.md) | Chat with me, remember the conversation | 🟡 In progress (1.1 done) |
 | 2 | [RAG](lessons/02_rag/README.md) | Answer questions from *my own* documents | ⚪ Not started |
 | 3 | [AI agents](lessons/03_agents/README.md) | Use tools (search, calculator, files) by itself | ⚪ Not started |
 | 4 | [MCP](lessons/04_mcp/README.md) | Share its tools through a standard "plug" | ⚪ Not started |
@@ -104,6 +104,7 @@ A running log of what I did and learned. Newest at the bottom.
 | Date | Lesson | What I did | What I learned |
 |---|---|---|---|
 | 2026-12-14 | [0. Setup](lessons/00_setup/README.md) | Created a venv, installed packages and Ollama, downloaded `llama3.2:3b`, put the project on GitHub, and wrote `check_setup.py`, which got a real "Hello!" from the local LLM | The PATH is only read when a terminal opens; `(.venv)` in the prompt isn't proof the venv is active; a file in use can't be deleted; model names need the exact `name:tag` |
+| 2026-12-26 | [1.1 Tokenizers](lessons/01_llm_basics/README.md#lesson-11-tokenizers) | Trained a BPE tokenizer on my 7 study notes and compared vocabulary sizes of 500, 2000 and 5000 | LLMs read token IDs, not letters; frequent words become one token and rare ones get split; pin library versions so updates don't break code |
 
 ---
 
