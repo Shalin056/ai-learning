@@ -105,6 +105,7 @@ A running log of what I did and learned. Newest at the bottom.
 |---|---|---|---|
 | 2026-12-14 | [0. Setup](lessons/00_setup/README.md) | Created a venv, installed packages and Ollama, downloaded `llama3.2:3b`, put the project on GitHub, and wrote `check_setup.py`, which got a real "Hello!" from the local LLM | The PATH is only read when a terminal opens; `(.venv)` in the prompt isn't proof the venv is active; a file in use can't be deleted; model names need the exact `name:tag` |
 | 2026-12-26 | [1.1 Tokenizers](lessons/01_llm_basics/README.md#lesson-11-tokenizers) | Trained a BPE tokenizer on my 7 study notes and compared vocabulary sizes of 500, 2000 and 5000 | LLMs read token IDs, not letters; frequent words become one token and rare ones get split; pin library versions so updates don't break code |
+| 2026-12-27 | [1.1b Comparing tokenizers](lessons/01_llm_basics/README.md#lesson-11b-comparing-real-tokenizers) | Gave the same sentence to the GPT-2 and BERT tokenizers | Each model family has its own tokenizer, so the same word gets a different ID; `pizza` is 1 token when the training text is big enough |
 
 ---
 

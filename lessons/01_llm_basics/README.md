@@ -21,6 +21,7 @@ Ollama · `ollama` Python library · Hugging Face `tokenizers` · Gradio
 | # | Lesson | File | Status |
 |---|---|---|---|
 | 1.1 | [Tokenizers: how an LLM reads text](#lesson-11-tokenizers) | [`01_tokenizers.py`](01_tokenizers.py) | ✅ Done (2026-12-26) |
+| 1.1b | [Comparing real tokenizers](#lesson-11b-comparing-real-tokenizers) | [`02_compare_tokenizers.py`](02_compare_tokenizers.py) | ✅ Done (2026-12-27) |
 
 ---
 
@@ -231,3 +232,80 @@ It's a trade-off. A bigger vocabulary gives shorter token lists, which means les
 - `Ġ` just means "there's a space here".
 - A tokenizer reflects the text it was trained on: common words are short, unknown words are long.
 - Tokens are the unit for model limits and API prices, so the same idea can "cost" more when it's written in unusual words.
+
+---
+
+# Lesson 1.1b: Comparing real tokenizers
+
+**File:** [`02_compare_tokenizers.py`](02_compare_tokenizers.py)
+**Goal:** give the same sentence to two real tokenizers and see how differently they cut it.
+
+## Why are they different?
+
+The people who build a tokenizer make four choices:
+
+| Choice | In LEGO words |
+|---|---|
+| **Training text** | Which words did it see a lot? |
+| **Vocabulary size** | How many bricks fit in the box? |
+| **Cutting rules** | What gets changed or cut first? (e.g. make everything lowercase) |
+| **Method** | How are bricks chosen? GPT-2 uses **BPE**, BERT uses **WordPiece** |
+
+## The code
+
+```python
+from tokenizers import Tokenizer
+
+sentence = "I love pizza and tokenization!"
+
+for name in ["openai-community/gpt2", "google-bert/bert-base-uncased"]:
+    tokenizer = Tokenizer.from_pretrained(name)
+    encoding = tokenizer.encode(sentence)
+    print("\nModel: ", name)
+    print("Vocabulary size: ", tokenizer.get_vocab_size())
+    print("Tokens: ", encoding.tokens)
+    print("IDs: ", encoding.ids)
+```
+
+- The names are addresses on the **Hugging Face Hub**, a website where people share models: `owner/model-name`.
+- The `for` loop runs the same lines once for each model.
+- `Tokenizer.from_pretrained(name)` downloads a tokenizer that is **already trained**. It gets only the tokenizer file (about 1 MB), not the whole model. The file is then kept on the PC, so the next run doesn't download it again.
+- There's no training here, so there are no training progress bars.
+
+## My output
+
+```
+Model:  openai-community/gpt2
+Vocabulary size:  50257
+Tokens:  ['I', 'Ġlove', 'Ġpizza', 'Ġand', 'Ġtoken', 'ization', '!']
+IDs:  [40, 1842, 14256, 290, 11241, 1634, 0]
+
+Model:  google-bert/bert-base-uncased
+Vocabulary size:  30522
+Tokens:  ['[CLS]', 'i', 'love', 'pizza', 'and', 'token', '##ization', '!', '[SEP]']
+IDs:  [101, 1045, 2293, 10733, 1998, 19204, 3989, 999, 102]
+```
+
+## What it shows
+
+| | My tokenizer (vocab 2000) | GPT-2 | BERT (uncased) |
+|---|---|---|---|
+| Trained on | My 7 AI notes | Millions of web pages | Books and Wikipedia |
+| Vocabulary | 2,000 | 50,257 | 30,522 |
+| `pizza` | **4 tokens** | **1 token** (ID 14256) | **1 token** (ID 10733) |
+| Capital `I` | Kept | Kept | Changed to `i` |
+| How it shows spaces | `Ġ` = a space comes before | `Ġ` = a space comes before | `##` = this piece continues the word before it |
+| Extra tokens | None | None | `[CLS]` at the start, `[SEP]` at the end |
+
+- **`pizza` is one brick here.** Both were trained on huge amounts of everyday text, where pizza is a common word.
+- **The same word has a different ID in each model.** That's why you can't mix one model's tokenizer with another model.
+- **Both cut `tokenization` into `token` + `ization`.** Reusing common endings saves space in the vocabulary.
+
+## The warning I saw
+
+`Warning: You are sending unauthenticated requests to the HF Hub` is **not an error**. It means I downloaded without logging in, which is fine for small public files. A free account token (`HF_TOKEN`) only gives faster downloads and higher limits. If I ever make one, it goes in `.env`, never in the code.
+
+## What I learned
+
+- Different model families usually have their own tokenizer, so the same sentence can have a different number of tokens in each.
+- `from_pretrained` means "download something already trained". I'll use it a lot in later phases.

@@ -63,3 +63,6 @@ Every new word from the course, explained simply. New words are added as lessons
 | **BPE (Byte-Pair Encoding)** | A way to build a vocabulary: keep gluing together the most frequent pair of pieces. |
 | **Encode / decode** | Encode = text to IDs. Decode = IDs back to text. |
 | **Corpus** | A collection of text used for training or searching. Mine is my study notes. |
+| **Hugging Face Hub** | A website where people share models, tokenizers and datasets, like GitHub for AI. |
+| **Pretrained** | Already trained by someone else. `from_pretrained(...)` downloads it ready to use. |
+| **Special tokens** | Extra marker tokens that aren't words, such as `[CLS]` (start) and `[SEP]` (end) in BERT. |
